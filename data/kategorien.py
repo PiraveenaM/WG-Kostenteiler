@@ -165,3 +165,4 @@ if __name__ == "__main__":
     # Nur zum Testen: python -m data.kategorien
     kategorie_anlegen()
     print("Aktuelle Kategorien:", kategorien_liste)
+    

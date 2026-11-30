@@ -70,3 +70,4 @@ def statistik_nach_kategorie():
 
     summen = summen_pro_kategorie(monat)
     tabelle_anzeigen(summen)
+    
