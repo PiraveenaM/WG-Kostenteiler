@@ -1,90 +1,34 @@
-import os
-
-from data import rechnungen_data
-
-# US1: WG-Bewohner:innen erfassen (Piraveena Murugupillai)
-# Die Funktion erfasst die Stammdaten von WG-Bewohner:innen.
-# Für jede Person werden Vorname, Name, E-Mailadresse und Telefonnummer gespeichert.
-# Die erfassten Personen stehen danach für weitere Funktionen des
-# WG-Kostenteilers zur Verfügung.
-
-DATEI = os.path.join(os.path.dirname(__file__), "personen.txt")
-
-wg_bewohner_liste = []
-
-def personen_laden():
-    """Lädt alle gespeicherten Personen."""
-
-    wg_bewohner_liste.clear()
-
-    try:
-
-        with open(DATEI, "r", encoding="utf-8") as datei:
-
-            id_zeile = datei.readline()
-
-            while id_zeile != "":
-
-                person = {
-                    "id": int(id_zeile.strip()),
-                    "name": datei.readline().strip(),
-                    "vorname": datei.readline().strip(),
-                    "email": datei.readline().strip(),
-                    "telefon": datei.readline().strip()
-                }
-
-                wg_bewohner_liste.append(person)
-
-                id_zeile = datei.readline()
-
-    except FileNotFoundError:
-        # Datei existiert beim ersten Start noch nicht
-        pass
-
-    except ValueError:
-        print("Fehler: Ungültige Daten in personen.txt")
-
-    except OSError:
-        print("Fehler: Personen konnten nicht geladen werden.")
-
-
-def personen_speichern():
-    """Speichert alle Personen dauerhaft."""
-
-    try:
-
-        with open(DATEI, "w", encoding="utf-8") as datei:
-
-            for person in wg_bewohner_liste:
-
-                datei.write(str(person["id"]) + "\n")
-                datei.write(person["name"] + "\n")
-                datei.write(person["vorname"] + "\n")
-                datei.write(person["email"] + "\n")
-                datei.write(person["telefon"] + "\n")
-
-    except OSError:
-
-        print("Fehler: Personen konnten nicht gespeichert werden.")
-        return False
-
-    else:
-
-        return True
+from personen_data import (
+    wg_bewohner_liste,
+    personen_speichern,
+    WG_BEWOHNER_ID,
+    WG_BEWOHNER_NAME,
+    WG_BEWOHNER_VORNAME,
+    WG_BEWOHNER_EMAIL,
+    WG_BEWOHNER_TELEFON
+)
 
 
 def person_existiert(vorname, name):
-    """Prüft, ob eine Person bereits vorhanden ist."""
+    """
+    US1: WG-Bewohner:innen erfassen (Piraveena Murugupillai)
+    
+    Prüft, ob eine Person mit dem angegebenen Vor- und Nachnamen bereits in der Liste vorhanden ist.
+
+    Rückgabewert:
+        True  -> Person existiert bereits
+        False -> Person wurde nicht gefunden
+    """
 
     for person in wg_bewohner_liste:
 
         gleicher_vorname = (
-            person["vorname"].lower()
+            person[WG_BEWOHNER_VORNAME].lower()
             == vorname.lower()
         )
 
         gleicher_name = (
-            person["name"].lower()
+            person[WG_BEWOHNER_NAME].lower()
             == name.lower()
         )
 
@@ -95,7 +39,14 @@ def person_existiert(vorname, name):
 
 
 def naechste_id():
-    """Ermittelt die nächste freie ID."""
+    """
+    US1: WG-Bewohner:innen erfassen (Piraveena Murugupillai)
+    
+    Ermittelt die nächste freie ID für einen neu anzulegenden WG-Bewohner.
+
+    Rückgabewert:
+        Nächste freie Ganzzahl-ID
+    """
 
     if len(wg_bewohner_liste) == 0:
         return 1
@@ -104,30 +55,55 @@ def naechste_id():
 
     for person in wg_bewohner_liste:
 
-        if person["id"] > groesste_id:
-            groesste_id = person["id"]
+        if person[WG_BEWOHNER_ID] > groesste_id:
+            groesste_id = person[WG_BEWOHNER_ID]
 
     return groesste_id + 1
 
 
 def wg_bewohner():
-    """Erfasst die Stammdaten eines WG-Bewohners."""
+    """
+    US1: WG-Bewohner:innen erfassen (Piraveena Murugupillai)
+    
+    Erfasst die Stammdaten eines neuen WG-Bewohners über Benutzereingaben.
+
+    Rückgabewert:
+        Dictionary mit Name, Vorname,
+        E-Mail-Adresse und Telefonnummer
+    """
 
     name = input("Name: ").strip().title()
-    vorname = input("Vorname: ").strip().title()
-    email = input("E-Mail: ").strip().lower()
-    telefon = input("Telefon: ").strip()
+
+    vorname = input(
+        "Vorname: "
+    ).strip().title()
+
+    email = input(
+        "E-Mail: "
+    ).strip().lower()
+
+    telefon = input(
+        "Telefon: "
+    ).strip()
 
     return {
-        "name": name,
-        "vorname": vorname,
-        "email": email,
-        "telefon": telefon
+        WG_BEWOHNER_NAME: name,
+        WG_BEWOHNER_VORNAME: vorname,
+        WG_BEWOHNER_EMAIL: email,
+        WG_BEWOHNER_TELEFON: telefon
     }
 
 
 def personen_anlegen():
-    """Erfasst neue WG-Bewohner:innen."""
+    """
+    US1: WG-Bewohner:innen erfassen (Piraveena Murugupillai)
+
+    Ermöglicht die Erfassung mehrerer neuer WG-Bewohner:innen.
+
+    Vor dem Speichern werden Pflichtfelder geprüft, Dubletten erkannt und eine eindeutige ID vergeben.
+
+    Die Liste wird nach jeder erfolgreichen Erfassung gespeichert.
+    """
 
     while True:
 
@@ -137,58 +113,72 @@ def personen_anlegen():
 
         if answer != "ja":
 
-            print("WG-Bewohner Liste komplett")
+            print(
+                "WG-Bewohner Liste komplett"
+            )
+
             return
 
         neuer_wg_bewohner = wg_bewohner()
 
-        # Pflichtfelder prüfen
+        if (
+            neuer_wg_bewohner[
+                WG_BEWOHNER_NAME
+            ] == ""
+        ):
 
-        if neuer_wg_bewohner["name"] == "":
+            print(
+                "Fehler: Name darf nicht leer sein."
+            )
 
-            print("Fehler: Name darf nicht leer sein.")
             continue
 
-        if neuer_wg_bewohner["vorname"] == "":
+        if (
+            neuer_wg_bewohner[
+                WG_BEWOHNER_VORNAME
+            ] == ""
+        ):
 
-            print("Fehler: Vorname darf nicht leer sein.")
+            print(
+                "Fehler: Vorname darf nicht leer sein."
+            )
+
             continue
-
-        # Dubletten prüfen
 
         if person_existiert(
-            neuer_wg_bewohner["vorname"],
-            neuer_wg_bewohner["name"]
+            neuer_wg_bewohner[
+                WG_BEWOHNER_VORNAME
+            ],
+            neuer_wg_bewohner[
+                WG_BEWOHNER_NAME
+            ]
         ):
 
             print(
                 "Fehler: Diese Person existiert bereits."
             )
+
             continue
 
-        # Neue ID vergeben
-
-        neuer_wg_bewohner["id"] = naechste_id()
+        neuer_wg_bewohner[
+            WG_BEWOHNER_ID
+        ] = naechste_id()
 
         wg_bewohner_liste.append(
             neuer_wg_bewohner
         )
 
-        # Speichern
-
         if personen_speichern():
 
-            print("WG-Bewohner wurde gespeichert.")
+            print(
+                "WG-Bewohner wurde gespeichert."
+            )
 
         else:
 
             wg_bewohner_liste.remove(
                 neuer_wg_bewohner
             )
-
-
-# Personen beim Programmstart laden
-personen_laden()
 
 # US2 
 

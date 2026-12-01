@@ -1,9 +1,11 @@
 from data import ( 
-    personen,
-    kategorien, 
+    kategorien_data,
+    personen_data,
     rechnungen_data
 )
 from logic import (
+    kategorien_logic,
+    personen_logic,
     reminder,
     rechnung_logic
 )
@@ -17,7 +19,17 @@ from user_interface import (
 
 def main():
 
-    # US5: Überfällige Rechnungen beim Programmstart prüfen
+    """
+    Stammdaten beim Programmstart laden
+    """
+    
+    personen_data.personen_laden()
+    kategorien_data.kategorie_laden()
+    rechnungen_data.rechnungen_laden()
+
+    """
+    US5: Überfällige Rechnungen beim Programmstart prüfen (Piraveena Murugupillai)
+    """
     reminder.zeige_ueberfaellige_rechnungen()
 
     while True:
@@ -52,17 +64,17 @@ def menu_personen():
     print("Option 5: Zurück")
     wahl_personen = input("Option ").strip()
     if wahl_personen == "1":
-        personen.personen_anlegen()
+        personen_logic.personen_anlegen()
     elif wahl_personen == "2":
         vorname = input("Vorname der Person: ")
         name = input("Name der Person: ")
-        personen.personen_löschen(vorname, name)
+        personen_logic.personen_löschen(vorname, name)
     elif wahl_personen == "3":
-        personen.wg_bewohner_anzeigen()
+        personen_logic.wg_bewohner_anzeigen()
     elif wahl_personen == "4":
         vorname = input("Vorname der Person: ")
         name = input("Name der Person: ")
-        personen.personen_bearbeiten(vorname, name)
+        personen_logic.personen_bearbeiten(vorname, name)
     elif wahl_personen == "5":
         return
     else:
@@ -80,13 +92,13 @@ def menu_kategorien():
         print("Option 5: Zurück")
         wahl_kategorien = input("Option: ").strip()
         if wahl_kategorien == "1":
-            kategorien.kategorie_anlegen()
+            kategorien_logic.kategorie_anlegen()
         elif wahl_kategorien == "2":
-            kategorien.kategorien_anzeigen()
+            kategorien_logic.kategorien_anzeigen()
         elif wahl_kategorien == "3":
-            kategorien.kategorie_umbenennen()
+            kategorien_logic.kategorie_umbenennen()
         elif wahl_kategorien == "4":
-            kategorien.kategorien_löschen()
+            kategorien_logic.kategorien_löschen()
         elif wahl_kategorien == "5":
             return
         else:
