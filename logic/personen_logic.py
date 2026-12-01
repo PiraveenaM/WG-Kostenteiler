@@ -1,4 +1,5 @@
-from personen_data import (
+from data import rechnungen_data
+from data.personen_data import (
     wg_bewohner_liste,
     personen_speichern,
     WG_BEWOHNER_ID,
@@ -68,8 +69,7 @@ def wg_bewohner():
     Erfasst die Stammdaten eines neuen WG-Bewohners über Benutzereingaben.
 
     Rückgabewert:
-        Dictionary mit Name, Vorname,
-        E-Mail-Adresse und Telefonnummer
+        Dictionary mit Name, Vorname, E-Mail-Adresse und Telefonnummer
     """
 
     name = input("Name: ").strip().title()
