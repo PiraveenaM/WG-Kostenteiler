@@ -10,10 +10,14 @@
 #   offener Betrag = Anteil - bereits bezahlt
 #   > 0 -> offen,   < 0 -> Guthaben,   = 0 -> ausgeglichen
 
-from data import personen
-from data import rechnungen_data
-
-
+from logic import personen_logic
+from data.rechnungen_data import (
+    rechnungen_liste,
+    rechnung_finden,
+    rechnungen_speichern,
+    nur_ziffern
+)
+    
 def betrag_aufteilen(betrag, betroffene_personen):
     """Teilt den Betrag gerecht auf die betroffenen Personen auf.
 
@@ -49,27 +53,27 @@ def zahler_waehlen():
 
     Gibt den Namen zurück oder None, wenn es keine Personen gibt.
     """
-    if len(personen.wg_bewohner_liste) == 0:
+    if len(personen_logic.wg_bewohner_liste) == 0:
         print("Es gibt noch keine WG-Bewohner:innen. "
               "Bitte zuerst Personen anlegen.")
         return None
 
     print("Wer hat die Rechnung bezahlt?")
     nummer = 1
-    for bewohner in personen.wg_bewohner_liste:
+    for bewohner in personen_logic.wg_bewohner_liste:
         print(f"  {nummer}. {bewohner['vorname']} {bewohner['name']}")
         nummer = nummer + 1
 
     # Auswahl per Nummer statt per Name, damit nur Personen gewählt
     # werden können, die es im System gibt, und Tippfehler wegfallen.
-    anzahl = len(personen.wg_bewohner_liste)
+    anzahl = len(personen_logic.wg_bewohner_liste)
     while True:
         auswahl = input("Nummer der Person: ").strip()
-        gueltig = (rechnungen_data.nur_ziffern(auswahl)
+        gueltig = (nur_ziffern(auswahl)
                    and 1 <= int(auswahl) <= anzahl)
 
         if gueltig:
-            bewohner = personen.wg_bewohner_liste[int(auswahl) - 1]
+            bewohner = personen_logic.wg_bewohner_liste[int(auswahl) - 1]
             return f"{bewohner['vorname']} {bewohner['name']}"
         else:
             print(f"Fehler: Bitte eine Zahl von 1 bis {anzahl} eingeben.")
@@ -152,54 +156,48 @@ def rechnung_aufteilen(rechnung):
     aufteilung_anzeigen(rechnung)
 
 
-# US9: Bezahlstatus bearbeiten (Piraveena Murugupillai)
-# Die Funktion ermöglicht das Ändern des Bezahlstatus einer Person
-# für eine bestehende Rechnung.
-# Eine beteiligte Person kann zwischen den Statuswerten
-# "offen" und "bezahlt" wechseln.
-# Ungültige Rechnungsnummern, Personen oder Statuswerte
-# werden mit einer Fehlermeldung abgefangen.
-
 def bezahlstatus_bearbeiten():
-    """Ändert den Bezahlstatus einer Person für eine Rechnung."""
+    """
+    US9: Bezahlstatus bearbeiten (Piraveena Murugupillai)
+    
+    Ermöglicht das Ändern des Bezahlstatus einer beteiligten Person 
+    für eine bestehende Rechnung.
 
-    # Prüfen, ob überhaupt Rechnungen vorhanden sind
-    if len(rechnungen_data.rechnungen_liste) == 0:
+    Die Funktion prüft:
+        - ob Rechnungen vorhanden sind
+        - ob die Rechnungsnummer existiert
+        - ob die Person an der Rechnung beteiligt ist
+        - ob ein gültiger Status eingegeben wurde
+
+    Der Status kann zwischen den Werten "offen" und "bezahlt" gewechselt werden.
+
+    Nach einer erfolgreichen Änderung werden die Rechnungsdaten dauerhaft gespeichert. 
+    """
+
+    if len(rechnungen_liste) == 0:
         print("Es sind keine Rechnungen vorhanden.")
         return
 
-    # Rechnungsnummer einlesen
     nr = input("Rechnungsnummer: ").strip()
 
-    # Passende Rechnung suchen
-    gefundene_rechnung = None
+    gefundene_rechnung = rechnung_finden(nr)
 
-    for rechnung in rechnungen_data.rechnungen_liste:
-        if rechnung["nr"].lower() == nr.lower():
-            gefundene_rechnung = rechnung
-            break
-
-    # Fehlermeldung, falls keine Rechnung gefunden wurde
     if gefundene_rechnung is None:
         print("Fehler: Rechnungsnummer nicht gefunden.")
         return
 
-    # Beteiligte Personen mit aktuellem Status anzeigen
     print("\nBeteiligte Personen:")
 
     for person in gefundene_rechnung["personen"]:
         status = gefundene_rechnung["bezahlstatus"][person]
         print(f"- {person} ({status})")
 
-    # Person auswählen
     person = input("\nPerson: ").strip()
 
-    # Prüfen, ob Person an der Rechnung beteiligt ist
     if person not in gefundene_rechnung["personen"]:
         print("Fehler: Person nicht an dieser Rechnung beteiligt.")
         return
 
-    # Aktuellen Status ermitteln
     try:
 
         aktueller_status = (
@@ -217,17 +215,14 @@ def bezahlstatus_bearbeiten():
 
     print(f"Aktueller Status: {aktueller_status}")
 
-    # Neuen Status einlesen
     neuer_status = input(
         "Neuer Status (offen/bezahlt): "
     ).strip().lower()
 
-    # Gültigkeit des Status prüfen
     if neuer_status not in ["offen", "bezahlt"]:
         print("Fehler: Status muss 'offen' oder 'bezahlt' sein.")
         return
 
-    # Status aktualisieren
     gefundene_rechnung["bezahlstatus"][person] = neuer_status
 
     # NEU (US8): Bezahlten Betrag passend zum Status setzen
@@ -237,7 +232,7 @@ def bezahlstatus_bearbeiten():
         del gefundene_rechnung["bezahlt_betraege"][person]
 
     # NEU: Änderung in die Datei schreiben, damit sie nach einem Neustart noch da ist
-    rechnungen_data.rechnungen_speichern()
+    rechnungen_speichern()
 
     # Erfolgsmeldung ausgeben
     print(
