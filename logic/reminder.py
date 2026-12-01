@@ -1,26 +1,38 @@
 from datetime import date
-from data import rechnungen_data
 from logic import rechnung_logic
-
-# US5: Reminder für Überfällige Rechnungen (Piraveena Murugupillai)
-# Die Funktion durchsucht alle erfassten Rechnungen nach abgelaufenen Fristen.
-# Als überfällig gelten nur Rechnungsanteile, deren Frist überschritten ist
-# und deren Bezahlstatus auf "offen" steht.
-# Die überfälligen Rechnungsanteile werden nach Frist,
-# Rechnungsnummer und Person sortiert und in der Konsole ausgegeben.
+from data.rechnungen_data import (
+    rechnungen_liste
+)
 
 def zeige_ueberfaellige_rechnungen():
-    
-    # Heutiges Datum ermitteln
+    """
+    US5: Reminder für überfällige Rechnungen (Piraveena Murugupillai)
+
+    Durchsucht alle gespeicherten Rechnungen nach überfälligen Rechnungsanteilen.
+
+    Als überfällig gelten nur Rechnungsanteile, deren Frist überschritten 
+    wurde und deren Bezahlstatus auf "offen" steht.
+
+    Für jede betroffene Person wird der aktuell offene Betrag ermittelt.
+
+    Die gefundenen Einträge werden nach:
+        - Frist
+        - Rechnungsnummer
+        - Person
+
+    sortiert und anschliessend in der Konsole ausgegeben.
+
+    Ungültige Datumsangaben oder fehlerhafte Rechnungsdaten werden 
+    erkannt und mit einer Fehlermeldung ausgegeben.
+    """
+
     heute = date.today()
 
     print(f"Heutiges Datum: {heute}")
 
-    # Liste für überfällige Rechnungen
     ueberfaellige_rechnungen = []
 
-    # Alle Rechnungen prüfen
-    for rechnung in rechnungen_data.rechnungen_liste:
+    for rechnung in rechnungen_liste:
 
         try:
 
@@ -37,10 +49,8 @@ def zeige_ueberfaellige_rechnungen():
 
             continue
 
-        # Prüfen, ob die Frist überschritten ist
         if frist < heute:
 
-            # Bezahlstatus jeder beteiligten Person prüfen
             try:
 
                 for person, status in rechnung["bezahlstatus"].items():
@@ -83,7 +93,6 @@ def zeige_ueberfaellige_rechnungen():
     else:
         print("\nÜberfällige Rechnungen:")
 
-        # Nach Frist, Rechnungsnummer und Person sortieren
         ueberfaellige_rechnungen.sort(
              key=lambda r: (
                  r["frist"], 
@@ -92,7 +101,6 @@ def zeige_ueberfaellige_rechnungen():
             )
         )
 
-        # Überfällige Rechnungsanteile ausgeben
         for rechnung in ueberfaellige_rechnungen:
             print("------------------------------")
             print("Rechnungsnummer:", rechnung["nr"])
