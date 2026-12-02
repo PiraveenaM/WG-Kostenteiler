@@ -34,21 +34,21 @@ def main():
 
     while True:
         print(f"\n=== WG-Kostenteiler ===")
-        print("1. Rechnungen")
-        print("2. Auswertungen")
-        print("3. Personen")
-        print("4. Kategorien")
+        print("1. Personen")
+        print("2. Kategorien")
+        print("3. Rechnungen")
+        print("4. Auswertungen")
         print("5. Menü verlassen")
         wahl = input("Wähle ein Menü: ").strip()
 
         if wahl == "1":
-            menu_rechnungen()
+            menu_personen()
         elif wahl == "2":
-            menu_auswertungen()
-        elif wahl == "3":
-          menu_personen()
-        elif wahl == "4":
             menu_kategorien()
+        elif wahl == "3":
+            menu_rechnungen()
+        elif wahl == "4":
+            menu_auswertungen()
         elif wahl == "5":
             print("Auf wiedersehen!")
             break
