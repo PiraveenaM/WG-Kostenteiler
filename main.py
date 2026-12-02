@@ -24,7 +24,7 @@ def main():
     """
     
     personen_data.personen_laden()
-    kategorien_data.kategorie_laden()
+    kategorien_data.kategorien_laden()
     rechnungen_data.rechnungen_laden()
 
     """

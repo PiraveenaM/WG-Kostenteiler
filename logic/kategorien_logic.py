@@ -1,49 +1,17 @@
-import os
+"""Programmlogik für Kategorien.
+
+US3: Kategorien anlegen (Kristina Stevic)
+US4: Kategorien anzeigen, löschen und umbenennen (Julian Erni)
+
+Die Liste und das Speichern liegen in data/kategorien_data.py.
+"""
 
 from data import rechnungen_data
-
-# US3: Kategorien anlegen (Kristina Stevic)
-# Die Kategorien stehen in einer Textdatei (eine pro Zeile), weil eine
-# Liste beim Beenden des Programms verloren geht. So sind sie nach
-# einem Neustart wieder da.
-# Der Pfad wird vom Ordner dieses Moduls aus gebildet, damit die Datei
-# immer in data/ landet, egal von wo aus das Programm gestartet wird.
-DATEI = os.path.join(os.path.dirname(__file__), "kategorien.txt")
-
-kategorien_liste = []
-
-
-def kategorien_laden():
-    """Liest alle Kategorien aus der Datei in die Liste."""
-    kategorien_liste.clear()
-    try:
-        with open(DATEI, "r", encoding="utf-8") as datei:
-            for zeile in datei:
-                name = zeile.strip()
-                if name != "":
-                    kategorien_liste.append(name)
-    except FileNotFoundError:
-        # Beim ersten Start gibt es noch keine Datei. Das ist kein
-        # Fehler, die Liste bleibt dann einfach leer.
-        pass
-    except OSError:
-        print("Fehler: Die Kategorien konnten nicht geladen werden.")
-
-
-def kategorien_speichern():
-    """Schreibt die ganze Liste in die Datei.
-
-    Gibt True zurück, wenn das Speichern geklappt hat, sonst False.
-    """
-    try:
-        with open(DATEI, "w", encoding="utf-8") as datei:
-            for name in kategorien_liste:
-                datei.write(name + "\n")
-    except OSError:
-        print("Fehler: Die Kategorien konnten nicht gespeichert werden.")
-        return False
-    else:
-        return True
+from data.kategorien_data import (
+    kategorien_liste,
+    kategorien_laden,
+    kategorien_speichern
+)
 
 
 def kategorie_existiert(name):
@@ -156,12 +124,8 @@ def kategorie_umbenennen():
             return
 
 
-# Beim Import laden, damit die Kategorien nach jedem Programmstart
-# ohne zusätzlichen Aufruf zur Verfügung stehen.
-kategorien_laden()
-
-
 if __name__ == "__main__":
-    # Nur zum Testen: python -m data.kategorien
+    # Nur zum Testen: python -m logic.kategorien_logic
+    kategorien_laden()
     kategorie_anlegen()
     print("Aktuelle Kategorien:", kategorien_liste)
