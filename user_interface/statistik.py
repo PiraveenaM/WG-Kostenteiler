@@ -1,6 +1,8 @@
-# US11: Statistik nach Kategorie (Kristina Stevic)
-# Zeigt, wie viel Geld pro Kategorie ausgegeben wurde, als Tabelle im
-# Terminal. Optional kann nach einem Monat (JJJJ-MM) gefiltert werden.
+"""US11: Statistik nach Kategorie (Kristina Stevic).
+
+Zeigt, wie viel Geld pro Kategorie ausgegeben wurde, als Tabelle im
+Terminal. Optional kann nach einem Monat (JJJJ-MM) gefiltert werden.
+"""
 
 from data import rechnungen_data
 
