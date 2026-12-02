@@ -1,23 +1,25 @@
-# US7: Gerechte Aufteilung mit Rappen-Rest (Kristina Stevic)
-# Gerechnet wird in ganzen Rappen statt in Franken, weil Kommazahlen
-# im Computer ungenau sind und beim Runden sonst Rappen verloren gehen.
-# Beispiel: 100.00 CHF auf 3 Personen -> 33.34 / 33.33 / 33.33
-# Die Anteile stehen in der Rechnung unter "anteile" (Name -> CHF),
-# die zahlende Person unter "bezahlt_von".
-#
-# NEU (für US8): Unter "bezahlt_betraege" wird gespeichert, wie viel
-# jede Person schon bezahlt hat (Name -> CHF). Daraus ergibt sich:
-#   offener Betrag = Anteil - bereits bezahlt
-#   > 0 -> offen,   < 0 -> Guthaben,   = 0 -> ausgeglichen
+"""US7: Gerechte Aufteilung mit Rappen-Rest (Kristina Stevic).
 
-from logic import personen_logic
-from data.rechnungen_data import (
-    rechnungen_liste,
-    rechnung_finden,
-    rechnungen_speichern,
-    nur_ziffern
+Gerechnet wird in ganzen Rappen statt in Franken, weil Kommazahlen im
+Computer ungenau sind und beim Runden sonst Rappen verloren gehen.
+Beispiel: 100.00 CHF auf 3 Personen -> 33.34 / 33.33 / 33.33
+Die Anteile stehen in der Rechnung unter "anteile" (Name -> CHF), die
+zahlende Person unter "bezahlt_von".
+
+NEU (für US8): Unter "bezahlt_betraege" wird gespeichert, wie viel
+jede Person schon bezahlt hat (Name -> CHF). Daraus ergibt sich:
+    offener Betrag = Anteil - bereits bezahlt
+    > 0 -> offen,   < 0 -> Guthaben,   = 0 -> ausgeglichen
+"""
+
+from data import rechnungen_data
+from data.personen_data import (
+    wg_bewohner_liste,
+    WG_BEWOHNER_NAME,
+    WG_BEWOHNER_VORNAME
 )
-    
+
+
 def betrag_aufteilen(betrag, betroffene_personen):
     """Teilt den Betrag gerecht auf die betroffenen Personen auf.
 
@@ -53,28 +55,32 @@ def zahler_waehlen():
 
     Gibt den Namen zurück oder None, wenn es keine Personen gibt.
     """
-    if len(personen_logic.wg_bewohner_liste) == 0:
+    if len(wg_bewohner_liste) == 0:
         print("Es gibt noch keine WG-Bewohner:innen. "
               "Bitte zuerst Personen anlegen.")
         return None
 
     print("Wer hat die Rechnung bezahlt?")
     nummer = 1
-    for bewohner in personen_logic.wg_bewohner_liste:
-        print(f"  {nummer}. {bewohner['vorname']} {bewohner['name']}")
+    for bewohner in wg_bewohner_liste:
+        vorname = bewohner[WG_BEWOHNER_VORNAME]
+        name = bewohner[WG_BEWOHNER_NAME]
+        print(f"  {nummer}. {vorname} {name}")
         nummer = nummer + 1
 
     # Auswahl per Nummer statt per Name, damit nur Personen gewählt
     # werden können, die es im System gibt, und Tippfehler wegfallen.
-    anzahl = len(personen_logic.wg_bewohner_liste)
+    anzahl = len(wg_bewohner_liste)
     while True:
         auswahl = input("Nummer der Person: ").strip()
-        gueltig = (nur_ziffern(auswahl)
+        gueltig = (rechnungen_data.nur_ziffern(auswahl)
                    and 1 <= int(auswahl) <= anzahl)
 
         if gueltig:
-            bewohner = personen_logic.wg_bewohner_liste[int(auswahl) - 1]
-            return f"{bewohner['vorname']} {bewohner['name']}"
+            bewohner = wg_bewohner_liste[int(auswahl) - 1]
+            vorname = bewohner[WG_BEWOHNER_VORNAME]
+            name = bewohner[WG_BEWOHNER_NAME]
+            return f"{vorname} {name}"
         else:
             print(f"Fehler: Bitte eine Zahl von 1 bis {anzahl} eingeben.")
 
@@ -174,13 +180,13 @@ def bezahlstatus_bearbeiten():
     Nach einer erfolgreichen Änderung werden die Rechnungsdaten dauerhaft gespeichert. 
     """
 
-    if len(rechnungen_liste) == 0:
+    if len(rechnungen_data.rechnungen_liste) == 0:
         print("Es sind keine Rechnungen vorhanden.")
         return
 
     nr = input("Rechnungsnummer: ").strip()
 
-    gefundene_rechnung = rechnung_finden(nr)
+    gefundene_rechnung = rechnungen_data.rechnung_finden(nr)
 
     if gefundene_rechnung is None:
         print("Fehler: Rechnungsnummer nicht gefunden.")
@@ -232,7 +238,7 @@ def bezahlstatus_bearbeiten():
         del gefundene_rechnung["bezahlt_betraege"][person]
 
     # NEU: Änderung in die Datei schreiben, damit sie nach einem Neustart noch da ist
-    rechnungen_speichern()
+    rechnungen_data.rechnungen_speichern()
 
     # Erfolgsmeldung ausgeben
     print(
