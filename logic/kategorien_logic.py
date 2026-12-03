@@ -112,12 +112,25 @@ def kategorie_umbenennen():
                     return
             
             neuer_name = input("Wie lautet der neue Name? ").strip()
+            vorhanden = kategorie_existiert(neuer_name)
+            if neuer_name == "":
+                print("Fehler: Ein leerer Name wird nicht übernommen.")
+                return
+            if vorhanden != False and vorhanden != gefunden:
+                print(f"Fehler: Die Kategorie '{neuer_name}' gibt es bereits.")
+                return
+
             kategorien_liste[kategorien_liste.index(gefunden)] = neuer_name
             if kategorien_speichern():
-                print(f"Die Kategorie'{alter_name}' wurde erfolgreich geändert zu '{neuer_name}'.")
+                # Kategorie auch in den bestehenden Rechnungen umbenennen,
+                # damit das Löschverbot aus US4 weiterhin greift
+                for rechnung in rechnungen_data.rechnungen_liste:
+                    if rechnung["kategorie"] == gefunden:
+                        rechnung["kategorie"] = neuer_name
+                rechnungen_data.rechnungen_speichern()
+                print(f"Die Kategorie '{alter_name}' wurde erfolgreich geändert zu '{neuer_name}'.")
             else:
                 kategorien_liste[kategorien_liste.index(neuer_name)] = gefunden
-            return
         
         nochmal = input("Nochmals versuchen? (ja/nein): ").strip().lower()
         if nochmal != "ja":

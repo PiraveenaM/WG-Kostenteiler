@@ -147,7 +147,7 @@ def menu_rechnungen():
     elif wahl_rechnungen == "6":
         rechnung_logic.bezahlstatus_bearbeiten()
     elif wahl_rechnungen == "7":
-        rechnungen_data.rechnung_bearbeiten()
+        rechnung_logic.rechnung_bearbeiten()
     elif wahl_rechnungen == "8":
         return
     else:
