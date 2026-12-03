@@ -200,9 +200,16 @@ def bezahlstatus_bearbeiten():
         status = gefundene_rechnung["bezahlstatus"][person]
         print(f"- {person} ({status})")
 
-    person = input("\nPerson: ").strip()
+    person_eingabe = input("\nPerson: ").strip()
 
-    if person not in gefundene_rechnung["personen"]:
+    person = None
+
+    for p in gefundene_rechnung["personen"]:
+        if p.lower() == person_eingabe.lower():
+            person = p
+            break
+
+    if person is None:
         print("Fehler: Person nicht an dieser Rechnung beteiligt.")
         return
 
@@ -229,6 +236,16 @@ def bezahlstatus_bearbeiten():
 
     if neuer_status not in ["offen", "bezahlt"]:
         print("Fehler: Status muss 'offen' oder 'bezahlt' sein.")
+        return
+
+    if (
+        person == gefundene_rechnung["zahler"]
+        and neuer_status == "offen"
+    ):
+        print(
+            "Fehler: Der Zahler kann nicht auf " 
+            "'offen' gesetzt werden."
+        )
         return
 
     gefundene_rechnung["bezahlstatus"][person] = neuer_status
