@@ -22,59 +22,6 @@ def rechnung_finden(nr):
     return None
 
 
-# US8: Rechnungsdetails bearbeiten (Julian Erni)
-# Nr., Monat, Kategorie, Betrag und betroffene Personen können geändert werden.
-# Es werden dieselben Einlese-Funktionen wie beim Erfassen verwendet,
-# damit auch dieselben Eingabeprüfungen gelten.
-# Am Schluss werden die Anteile neu berechnet und die Datei gespeichert.
-
-def rechnung_bearbeiten():
-    """Lässt die Angaben einer bestehenden Rechnung ändern."""
-    if len(rechnungen_liste) == 0:
-        print("Es sind keine Rechnungen vorhanden.")
-        return
-
-    nr = input("Rechnungs-Nr. der Rechnung, die du bearbeiten willst: ")
-    rechnung = rechnung_finden(nr)
-    if rechnung == None:
-        print(f"Fehler: Die Rechnung '{nr.strip()}' gibt es nicht.")
-        return
-
-    while True:
-        print(f"\n--- Rechnung {rechnung['nr']} bearbeiten ---")
-        print(f"1. Rechnungs-Nr.:  {rechnung['nr']}")
-        print(f"2. Monat:          {rechnung['monat']}")
-        print(f"3. Kategorie:      {rechnung['kategorie']}")
-        print(f"4. Betrag:         {rechnung['betrag']:.2f} CHF")
-        print(f"5. Personen:       {', '.join(rechnung['personen'])}")
-        print("6. Speichern und zurück")
-        wahl = input("Was möchtest du ändern? ").strip()
-
-        if wahl == "1":
-            rechnung["nr"] = rechnung_logic.rechnungsnummer_einlesen(rechnung["nr"])
-        elif wahl == "2":
-            rechnung["monat"] = rechnung_logic.monat_einlesen()
-        elif wahl == "3":
-            kategorie = rechnung_logic.kategorie_waehlen()
-            if kategorie != None:
-                rechnung["kategorie"] = kategorie
-        elif wahl == "4":
-            rechnung["betrag"] = rechnung_logic.betrag_einlesen()
-        elif wahl == "5":
-            neue_personen = rechnung_logic.personen_waehlen()
-            if neue_personen != None:
-                rechnung["personen"] = neue_personen
-        elif wahl == "6":
-            break
-        else:
-            print("Bitte eine Zahl von 1 bis 6 eingeben.")
-
-    # Anteile neu berechnen (US7) -> Bezahlstatus, Guthaben und Differenzen stimmen wieder
-    rechnung_logic.rechnung_aufteilen(rechnung)
-    rechnungen_speichern()
-    print(f"\nRechnung {rechnung['nr']} wurde gespeichert.")
-
-
 # Speichern und Laden der Rechnungen (Datei data/rechnungen.txt)
 # Aufbau pro Rechnung, jede Angabe auf einer eigenen Zeile (wie in Notebook S08):
 #   nr, monat, kategorie, betrag, frist, bezahlt_von, Anzahl Personen,
