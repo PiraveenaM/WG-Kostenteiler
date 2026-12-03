@@ -50,7 +50,7 @@ def auszug_zeilen(monat, posten_pro_person):
 
 def monatsauszug_speichern():
     monat = input("Monat (JJJJ-MM): ").strip()
-    if not rechnungen_data.monat_gueltig(monat):
+    if not rechnung_logic.monat_gueltig(monat):
         print("Fehler: Bitte den Monat im Format JJJJ-MM eingeben, z. B. 2026-11.")
         return
 

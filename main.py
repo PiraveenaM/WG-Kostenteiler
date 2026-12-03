@@ -135,7 +135,7 @@ def menu_rechnungen():
     print("Option 8: Zurück")
     wahl_rechnungen = input("Option ").strip()
     if wahl_rechnungen == "1":
-        rechnungen_data.rechnung_erfassen()
+        rechnung_logic.rechnung_erfassen()
     elif wahl_rechnungen == "2":
         rechnung_anzeigen.alle_rechnungen_anzeigen()
     elif wahl_rechnungen == "3":

@@ -180,7 +180,7 @@ def personen_anlegen():
                 neuer_wg_bewohner
             )
 
-# US2 
+# US2: WG-Bewohner:innen anzeigen, löschen und bearbeiten (Enes Varol)
 
 def wg_bewohner_anzeigen():
     """Kriterium 1: Zeigt alle WG-Bewohner:innen mit ID, Vorname und Name an."""

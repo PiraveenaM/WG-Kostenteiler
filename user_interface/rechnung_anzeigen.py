@@ -3,6 +3,7 @@
 # und kann sie nach Monat, Person oder Bezahlstatus filtern.
 
 from data import rechnungen_data
+from logic import rechnung_logic
 
 
 def rechnung_ausgeben(rechnung):
@@ -39,7 +40,7 @@ def nach_monat_filtern():
     """Kriterium 2 + 3: Zeigt nur die Rechnungen eines Monats (JJJJ-MM) an."""
     monat = input("Monat (JJJJ-MM): ").strip()
 
-    if not rechnungen_data.monat_gueltig(monat):
+    if not rechnung_logic.monat_gueltig(monat):
         print("Fehler: Ungültiges Format. Bitte den Monat als JJJJ-MM eingeben, z. B. 2026-11.")
         return
 

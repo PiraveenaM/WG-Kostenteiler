@@ -5,6 +5,7 @@ Terminal. Optional kann nach einem Monat (JJJJ-MM) gefiltert werden.
 """
 
 from data import rechnungen_data
+from logic import rechnung_logic
 
 
 def summen_pro_kategorie(monat):
@@ -59,7 +60,7 @@ def statistik_nach_kategorie():
     while True:
         monat = input("Monat (JJJJ-MM) oder Enter für alle Monate: ").strip()
 
-        if monat == "" or rechnungen_data.monat_gueltig(monat):
+        if monat == "" or rechnung_logic.monat_gueltig(monat):
             break
         else:
             print("Fehler: Bitte den Monat im Format JJJJ-MM eingeben, "
