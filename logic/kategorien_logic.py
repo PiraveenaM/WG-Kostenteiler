@@ -66,7 +66,7 @@ def kategorien_anzeigen():
 #prüft, ob eine Kategorie noch Anteile zugewiesen hat
 def kategorie_offene_anteile(kategorie):
     for rechnung in rechnungen_data.rechnungen_liste:
-        if rechnung["kategorie"].lower() == kategorie.lower():
+        if rechnung["kategorie"].lower() == kategorie.lower() and "offen" in rechnung["bezahlstatus"].values():
             return True
     return False
 
