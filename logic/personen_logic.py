@@ -190,15 +190,15 @@ def wg_bewohner_anzeigen():
 
     print("WG-Bewohner:innen:")
     for bewohner in wg_bewohner_liste:
-        print(bewohner["id"], bewohner["vorname"], bewohner["name"])
+        print(bewohner[WG_BEWOHNER_ID], bewohner[WG_BEWOHNER_VORNAME], bewohner[WG_BEWOHNER_NAME])
 
 
 def person_finden(vorname, name):
     """Sucht eine Person über Vorname und Name – Gross-/Kleinschreibung egal.
     Gibt das Dictionary der Person zurück oder None, wenn es sie nicht gibt."""
     for bewohner in wg_bewohner_liste:
-        gleicher_vorname = bewohner["vorname"].lower() == vorname.strip().lower()
-        gleicher_name = bewohner["name"].lower() == name.strip().lower()
+        gleicher_vorname = bewohner[WG_BEWOHNER_VORNAME].lower() == vorname.strip().lower()
+        gleicher_name = bewohner[WG_BEWOHNER_NAME].lower() == name.strip().lower()
         if gleicher_vorname and gleicher_name:
             return bewohner
     return None
@@ -208,7 +208,7 @@ def hat_offene_anteile(bewohner):
     """Kriterium 3: True, wenn die Person noch offene Anteile hat.
     Offen heisst: Die Person ist bei einer Rechnung betroffen
     und ihr Bezahlstatus ist noch "offen" (wird in US9 auf "bezahlt" gesetzt)."""
-    ganzer_name = f"{bewohner['vorname']} {bewohner['name']}"
+    ganzer_name = f"{bewohner[WG_BEWOHNER_VORNAME]} {bewohner[WG_BEWOHNER_NAME]}"
     for rechnung in rechnungen_data.rechnungen_liste:
         if ganzer_name in rechnung["personen"] and rechnung["bezahlstatus"][ganzer_name] == "offen":
             return True
@@ -225,13 +225,13 @@ def personen_löschen(vorname, name):
         return False
 
     if hat_offene_anteile(bewohner):
-        print(f"{bewohner['vorname']} {bewohner['name']} hat noch offene Anteile "
+        print(f"{bewohner[WG_BEWOHNER_VORNAME]} {bewohner[WG_BEWOHNER_NAME]} hat noch offene Anteile "
               "und kann nicht gelöscht werden.")
         return False
 
     wg_bewohner_liste.remove(bewohner)
     personen_speichern()                       # Löschung in die Datei schreiben
-    print(f"{bewohner['vorname']} {bewohner['name']} wurde gelöscht.")
+    print(f"{bewohner[WG_BEWOHNER_VORNAME]} {bewohner[WG_BEWOHNER_NAME]} wurde gelöscht.")
     return True
 
 
@@ -278,20 +278,20 @@ def personen_bearbeiten(vorname, name):
         return False
 
     print("Neue Angaben eingeben (Enter = unverändert lassen):")
-    neuer_vorname = input(f"Vorname ({bewohner['vorname']}): ").strip().title()
-    neuer_name = input(f"Name ({bewohner['name']}): ").strip().title()
-    neue_email = input(f"E-Mail ({bewohner['email']}): ").strip().lower()
-    neues_telefon = input(f"Telefon ({bewohner['telefon']}): ").strip()
+    neuer_vorname = input(f"Vorname ({bewohner[WG_BEWOHNER_VORNAME]}): ").strip().title()
+    neuer_name = input(f"Name ({bewohner[WG_BEWOHNER_NAME]}): ").strip().title()
+    neue_email = input(f"E-Mail ({bewohner[WG_BEWOHNER_EMAIL]}): ").strip().lower()
+    neues_telefon = input(f"Telefon ({bewohner[WG_BEWOHNER_TELEFON]}): ").strip()
 
     # Leere Eingabe = alter Wert bleibt
     if neuer_vorname == "":
-        neuer_vorname = bewohner["vorname"]
+        neuer_vorname = bewohner[WG_BEWOHNER_VORNAME]
     if neuer_name == "":
-        neuer_name = bewohner["name"]
+        neuer_name = bewohner[WG_BEWOHNER_NAME]
     if neue_email == "":
-        neue_email = bewohner["email"]
+        neue_email = bewohner[WG_BEWOHNER_EMAIL]
     if neues_telefon == "":
-        neues_telefon = bewohner["telefon"]
+        neues_telefon = bewohner[WG_BEWOHNER_TELEFON]
 
     # Gibt es den neuen Namen schon bei einer ANDEREN Person?
     andere_person = person_finden(neuer_vorname, neuer_name)
@@ -300,17 +300,17 @@ def personen_bearbeiten(vorname, name):
         return False
 
     # Namen auch in allen Rechnungen anpassen
-    alter_ganzer_name = f"{bewohner['vorname']} {bewohner['name']}"
+    alter_ganzer_name = f"{bewohner[WG_BEWOHNER_VORNAME]} {bewohner[WG_BEWOHNER_NAME]}"
     neuer_ganzer_name = f"{neuer_vorname} {neuer_name}"
     if neuer_ganzer_name != alter_ganzer_name:
         name_in_rechnungen_ersetzen(alter_ganzer_name, neuer_ganzer_name)
         rechnungen_data.rechnungen_speichern()     # geänderte Rechnungen in die Datei schreiben
 
     # Neue Werte in der Person speichern
-    bewohner["vorname"] = neuer_vorname
-    bewohner["name"] = neuer_name
-    bewohner["email"] = neue_email
-    bewohner["telefon"] = neues_telefon
+    bewohner[WG_BEWOHNER_VORNAME] = neuer_vorname
+    bewohner[WG_BEWOHNER_NAME] = neuer_name
+    bewohner[WG_BEWOHNER_EMAIL] = neue_email
+    bewohner[WG_BEWOHNER_TELEFON] = neues_telefon
     personen_speichern()                       # Änderung in die Datei schreiben
 
     print(f"{neuer_ganzer_name} wurde gespeichert.")

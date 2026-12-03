@@ -40,14 +40,14 @@ Die ausführlichen Akzeptanzkriterien stehen im Dokument *«User Stories und Akz
 
 | ID | User Story | Verantwortlich | Modul |
 |----|-----------|----------------|-------|
-| US1 | Person anlegen | Piraveena Murugupillai | `data/personen.py` |
-| US2 | Personenstamm anzeigen und bearbeiten | Enes Varol | `data/personen.py` |
-| US3 | Kategorien anlegen | Kristina Stevic | `data/kategorien.py` |
-| US4 | Kategorien anzeigen und bearbeiten | Julian Erni | `data/kategorien.py` |
+| US1 | Person anlegen | Piraveena Murugupillai | `data/personen_data.py`, `logic/personen_logic.py` |
+| US2 | Personenstamm anzeigen und bearbeiten | Enes Varol | `logic/personen_logic.py` |
+| US3 | Kategorien anlegen | Kristina Stevic | `data/kategorien_data.py`, `logic/kategorien_logic.py` |
+| US4 | Kategorien anzeigen und bearbeiten | Julian Erni | `logic/kategorien_logic.py` |
 | US5 | Reminder für überfällige Rechnungen | Piraveena Murugupillai | `logic/reminder.py` |
-| US6 | Rechnung erfassen | Enes Varol | `data/rechnungen_data.py` |
+| US6 | Rechnung erfassen | Enes Varol | `logic/rechnung_logic.py`, `data/rechnungen_data.py` |
 | US7 | Gerechte Aufteilung mit Rappen-Rest | Kristina Stevic | `logic/rechnung_logic.py` |
-| US8 | Rechnungsdetails bearbeiten | Julian Erni | `data/rechnungen_data.py` |
+| US8 | Rechnungsdetails bearbeiten | Julian Erni | `logic/rechnung_logic.py` |
 | US9 | Bezahlstatus bearbeiten | Piraveena Murugupillai | `logic/rechnung_logic.py` |
 | US10 | Rechnungen anzeigen und filtern | Enes Varol | `user_interface/rechnung_anzeigen.py` |
 | US11 | Statistik nach Kategorie | Kristina Stevic | `user_interface/statistik.py` |
@@ -63,19 +63,19 @@ Die Bedienung erfolgt vollständig über Menüs im Terminal. Das Hauptmenü:
 
 ```text
 === WG-Kostenteiler ===
-1. Rechnungen
-2. Auswertungen
-3. Personen
-4. Kategorien
+1. Personen
+2. Kategorien
+3. Rechnungen
+4. Auswertungen
 5. Menü verlassen
 ```
 
 | Menü | Optionen |
 |------|----------|
-| **Rechnungen** | Rechnung erfassen · Alle Rechnungen anzeigen · nach Monat filtern · nach Person filtern · nach Status filtern · Bezahlstatus bearbeiten · Rechnung bearbeiten |
-| **Auswertungen** | Statistik nach Kategorie · Überfällige Rechnungen anzeigen · Monatsauszug speichern |
 | **Personen** | Person anlegen · löschen · Personenliste anzeigen · Person bearbeiten |
 | **Kategorien** | Kategorie anlegen · anzeigen · umbenennen · löschen |
+| **Rechnungen** | Rechnung erfassen · Alle Rechnungen anzeigen · nach Monat filtern · nach Person filtern · nach Status filtern · Bezahlstatus bearbeiten · Rechnung bearbeiten |
+| **Auswertungen** | Statistik nach Kategorie · Überfällige Rechnungen anzeigen · Monatsauszug speichern |
 
 Beim Programmstart werden überfällige Rechnungsanteile automatisch angezeigt (US5).
 
@@ -89,14 +89,14 @@ Alle Eingaben werden geprüft. Bei einem Fehler erscheint eine Meldung und die E
 | Rechnungs-Nr. | nicht leer, noch nicht vorhanden (Gross-/Kleinschreibung egal) | `R-001` |
 | Monat | Format `JJJJ-MM`, Monat 01–12 | `2026-11` |
 | Betrag | positive Zahl, Punkt als Trennzeichen, max. 2 Dezimalstellen | `120.50` |
-| Frist | Format `JJJJ-MM-TT`, gültiger Tag im Monat | `2026-11-30` |
+| Frist | Format `JJJJ-MM-TT`, gültiger Tag im Monat (29. Februar nur im Schaltjahr) | `2026-11-30` |
 | Kategorie / Person / Zahler | Auswahl über die angezeigte Nummer, nur vorhandene Einträge | `2` |
 | Kategoriename | nicht leer, nicht doppelt (Gross-/Kleinschreibung egal) | `Strom` |
 | Bezahlstatus | nur `offen` oder `bezahlt` | `bezahlt` |
-| Löschen | Personen mit offenen Anteilen und Kategorien mit zugewiesenen Rechnungen können nicht gelöscht werden | – |
+| Löschen | Personen mit offenen Anteilen und Kategorien mit offenen Rechnungen können nicht gelöscht werden | – |
 | Monatsauszug | gültiger Monat, bei vorhandener Datei Rückfrage zum Überschreiben | `2026-11` |
 
-Beispiel aus `data/rechnungen_data.py` (Betragsprüfung):
+Beispiel aus `logic/rechnung_logic.py` (Betragsprüfung):
 
 ```python
 def betrag_gueltig(text):
@@ -208,13 +208,15 @@ Rechnungen werden als Dictionary in `rechnungen_liste` gespeichert:
 ```text
 WG-Kostenteiler/
 ├── main.py                      # Hauptmenü, verknüpft user_interface, logic und data
-├── data/
-│   ├── personen.py              # US1, US2: WG-Bewohner:innen (personen.txt)
-│   ├── kategorien.py            # US3, US4: Kategorien (kategorien.txt)
-│   └── rechnungen_data.py       # US6, US8: Rechnungen erfassen/bearbeiten (rechnungen.txt)
-├── logic/
+├── data/                        # Daten laden und speichern
+│   ├── personen_data.py         # WG-Bewohner:innen (personen.txt)
+│   ├── kategorien_data.py       # Kategorien (kategorien.txt)
+│   └── rechnungen_data.py       # Rechnungen (rechnungen.txt)
+├── logic/                       # Eingaben prüfen, Programmlogik
+│   ├── personen_logic.py        # US1, US2: Personen anlegen, anzeigen, löschen, bearbeiten
+│   ├── kategorien_logic.py      # US3, US4: Kategorien anlegen, anzeigen, umbenennen, löschen
 │   ├── reminder.py              # US5: überfällige Rechnungen
-│   └── rechnung_logic.py        # US7, US9: Aufteilung und Bezahlstatus
+│   └── rechnung_logic.py        # US6, US7, US8, US9: Erfassen, Aufteilung, Bearbeiten, Bezahlstatus
 ├── user_interface/
 │   ├── rechnung_anzeigen.py     # US10: Rechnungen anzeigen und filtern
 │   ├── statistik.py             # US11: Statistik nach Kategorie
@@ -227,7 +229,7 @@ Die Dateien `personen.txt`, `kategorien.txt` und `rechnungen.txt` liegen im Ordn
 ### Programm starten
 
 1. Python 3 installieren (`python3 --version` prüfen).
-2. Terminal im Ordner `WG-Kostenteiler/` öffnen. Die Rechnungsdatei wird relativ zu diesem Ordner gesucht.
+2. Terminal im Ordner `WG-Kostenteiler/` öffnen.
 3. Programm starten:
 
    ```bash
@@ -253,9 +255,7 @@ Beide gehören zur Python-Standardbibliothek, eine Installation ist nicht nötig
 
 ## ⚠️ Bekannte Einschränkungen
 
-- **Kategorie umbenennen:** Bestehende Rechnungen behalten den alten Kategorienamen, sie werden nicht automatisch angepasst.
-- **Namen eingeben:** Beim Bearbeiten des Bezahlstatus und beim Filtern nach Person muss der Name genau so eingegeben werden, wie er in der Rechnung steht (z. B. `Anna Meier`).
-- **Startordner:** Das Programm muss im Ordner `WG-Kostenteiler/` gestartet werden, sonst findet es `data/rechnungen.txt` nicht.
+- **Namen eingeben:** Beim Bearbeiten des Bezahlstatus und beim Filtern nach Person muss der vollständige Name eingegeben werden (z. B. `Anna Meier`). Gross-/Kleinschreibung spielt keine Rolle.
 
 ---
 

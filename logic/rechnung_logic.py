@@ -394,7 +394,7 @@ def personen_waehlen():
     print("WG-Bewohner:innen:")
     nummer = 1
     for bewohner in personen_data.wg_bewohner_liste:
-        print(f"  {nummer}. {bewohner['vorname']} {bewohner['name']}")
+        print(f"  {nummer}. {bewohner[WG_BEWOHNER_VORNAME]} {bewohner[WG_BEWOHNER_NAME]}")
         nummer = nummer + 1
 
     gewaehlte_personen = []
@@ -408,7 +408,7 @@ def personen_waehlen():
                 return gewaehlte_personen
         elif nur_ziffern(auswahl) and 1 <= int(auswahl) <= len(personen_data.wg_bewohner_liste):
             bewohner = personen_data.wg_bewohner_liste[int(auswahl) - 1]
-            ganzer_name = f"{bewohner['vorname']} {bewohner['name']}"
+            ganzer_name = f"{bewohner[WG_BEWOHNER_VORNAME]} {bewohner[WG_BEWOHNER_NAME]}"
             if ganzer_name in gewaehlte_personen:
                 print(f"{ganzer_name} ist bereits gewählt.")
             else:
