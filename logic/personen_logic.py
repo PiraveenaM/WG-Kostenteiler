@@ -74,17 +74,11 @@ def wg_bewohner():
 
     name = input("Name: ").strip().title()
 
-    vorname = input(
-        "Vorname: "
-    ).strip().title()
+    vorname = input("Vorname: ").strip().title()
 
-    email = input(
-        "E-Mail: "
-    ).strip().lower()
+    email = input("E-Mail: ").strip().lower()
 
-    telefon = input(
-        "Telefon: "
-    ).strip()
+    telefon = input("Telefon: ").strip()
 
     return {
         WG_BEWOHNER_NAME: name,
@@ -107,78 +101,48 @@ def personen_anlegen():
 
     while True:
 
-        answer = input(
-            "\nNeuen Bewohner erfassen? (ja/nein): "
+        answer = input("\nNeuen Bewohner erfassen? (ja/nein): "
         ).strip().lower()
 
         if answer != "ja":
 
-            print(
-                "WG-Bewohner Liste komplett"
-            )
+            print("WG-Bewohner Liste komplett")
 
             return
 
         neuer_wg_bewohner = wg_bewohner()
 
-        if (
-            neuer_wg_bewohner[
-                WG_BEWOHNER_NAME
-            ] == ""
-        ):
+        if (neuer_wg_bewohner[WG_BEWOHNER_NAME] == ""):
 
-            print(
-                "Fehler: Name darf nicht leer sein."
-            )
+            print("Fehler: Name darf nicht leer sein.")
 
             continue
 
-        if (
-            neuer_wg_bewohner[
-                WG_BEWOHNER_VORNAME
-            ] == ""
-        ):
+        if (neuer_wg_bewohner[WG_BEWOHNER_VORNAME] == ""):
 
-            print(
-                "Fehler: Vorname darf nicht leer sein."
-            )
+            print("Fehler: Vorname darf nicht leer sein.")
 
             continue
 
         if person_existiert(
-            neuer_wg_bewohner[
-                WG_BEWOHNER_VORNAME
-            ],
-            neuer_wg_bewohner[
-                WG_BEWOHNER_NAME
-            ]
-        ):
+            neuer_wg_bewohner[WG_BEWOHNER_VORNAME],
+            neuer_wg_bewohner[WG_BEWOHNER_NAME]):
 
-            print(
-                "Fehler: Diese Person existiert bereits."
-            )
+            print("Fehler: Diese Person existiert bereits.")
 
             continue
 
-        neuer_wg_bewohner[
-            WG_BEWOHNER_ID
-        ] = naechste_id()
+        neuer_wg_bewohner[WG_BEWOHNER_ID] = naechste_id()
 
-        wg_bewohner_liste.append(
-            neuer_wg_bewohner
-        )
+        wg_bewohner_liste.append(neuer_wg_bewohner)
 
         if personen_speichern():
 
-            print(
-                "WG-Bewohner wurde gespeichert."
-            )
+            print("WG-Bewohner wurde gespeichert.")
 
         else:
 
-            wg_bewohner_liste.remove(
-                neuer_wg_bewohner
-            )
+            wg_bewohner_liste.remove(neuer_wg_bewohner)
 
 # US2: WG-Bewohner:innen anzeigen, löschen und bearbeiten (Enes Varol)
 

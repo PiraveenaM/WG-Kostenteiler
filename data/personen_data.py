@@ -1,9 +1,6 @@
 import os
 
-DATEI = os.path.join(
-    os.path.dirname(__file__),
-    "personen.txt"
-)
+DATEI = os.path.join(os.path.dirname(__file__),"personen.txt")
 
 wg_bewohner_liste = []
 
@@ -28,11 +25,7 @@ def personen_laden():
 
     try:
 
-        with open(
-            DATEI,
-            "r",
-            encoding="utf-8"
-        ) as datei:
+        with open(DATEI, "r", encoding="utf-8") as datei:
 
             id_zeile = datei.readline()
 
@@ -62,9 +55,7 @@ def personen_laden():
         print("Fehler: Ungültige Daten in personen.txt")
 
     except OSError:
-        print(
-            "Fehler: Personen konnten nicht geladen werden."
-        )
+        print("Fehler: Personen konnten nicht geladen werden.")
 
 
 def personen_speichern():
@@ -81,33 +72,19 @@ def personen_speichern():
 
     try:
 
-        with open(
-            DATEI,
-            "w",
-            encoding="utf-8"
-        ) as datei:
+        with open(DATEI, "w", encoding="utf-8") as datei:
 
             for person in wg_bewohner_liste:
 
-                datei.write(
-                    str(person[WG_BEWOHNER_ID]) + "\n"
-                )
+                datei.write(str(person[WG_BEWOHNER_ID]) + "\n")
 
-                datei.write(
-                    person[WG_BEWOHNER_NAME] + "\n"
-                )
+                datei.write(person[WG_BEWOHNER_NAME] + "\n")
 
-                datei.write(
-                    person[WG_BEWOHNER_VORNAME] + "\n"
-                )
+                datei.write(person[WG_BEWOHNER_VORNAME] + "\n")
 
-                datei.write(
-                    person[WG_BEWOHNER_EMAIL] + "\n"
-                )
+                datei.write(person[WG_BEWOHNER_EMAIL] + "\n")
 
-                datei.write(
-                    person[WG_BEWOHNER_TELEFON] + "\n"
-                )
+                datei.write(person[WG_BEWOHNER_TELEFON] + "\n")
 
     except OSError:
 
