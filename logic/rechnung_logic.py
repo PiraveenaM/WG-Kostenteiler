@@ -200,12 +200,14 @@ def bezahlstatus_bearbeiten():
         status = gefundene_rechnung["bezahlstatus"][person]
         print(f"- {person} ({status})")
 
-    person_eingabe = input("\nPerson: ").strip()
+    person_eingabe = " ".join(
+        input("\nPerson: ").strip().lower().split()
+    )
 
     person = None
 
     for p in gefundene_rechnung["personen"]:
-        if p.lower() == person_eingabe.lower():
+        if " ".join(p.lower().split()) == person_eingabe:
             person = p
             break
 
@@ -222,10 +224,8 @@ def bezahlstatus_bearbeiten():
     except KeyError:
 
         print(
-            "Fehler: Für diese Person existiert "
-            "kein Bezahlstatus."
+            "Fehler: Für diese Person existiert kein Bezahlstatus."
         )
-
         return
 
     print(f"Aktueller Status: {aktueller_status}")
@@ -239,12 +239,11 @@ def bezahlstatus_bearbeiten():
         return
 
     if (
-        person == gefundene_rechnung["zahler"]
+        person == gefundene_rechnung["bezahlt_von"]
         and neuer_status == "offen"
     ):
         print(
-            "Fehler: Der Zahler kann nicht auf " 
-            "'offen' gesetzt werden."
+            "Fehler: Der Zahler kann nicht auf 'offen' gesetzt werden."
         )
         return
 
