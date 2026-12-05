@@ -24,7 +24,7 @@ def rechnungen_anzeigen(liste):
         print("Es sind keine Rechnungen vorhanden.")
         return
 
-    for rechnung in liste: 
+    for rechnung in liste:
         rechnung_ausgeben(rechnung)
     print("------------------------------")
     print(f"Anzahl Rechnungen: {len(liste)}")
@@ -66,7 +66,6 @@ def nach_person_filtern():
         for person in rechnung["personen"]:
             if person.lower() == name.lower():
                 gefiltert.append(rechnung)
-
 
     print(f"\n=== Rechnungen von {name} ===")
     rechnungen_anzeigen(gefiltert)

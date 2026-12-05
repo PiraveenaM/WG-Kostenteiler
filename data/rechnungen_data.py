@@ -1,5 +1,5 @@
 # US6: Rechnungsliste und Speichern/Laden in rechnungen.txt (Enes Varol)
-# US8: Rechnungsdetails bearbeiten (Julian Erni)
+# US8: rechnung_finden() für Rechnung bearbeiten (Julian Erni)
 # Hier werden alle Rechnungen der WG gespeichert.
 # Jede Rechnung ist ein Dictionary mit:
 # nr, monat (JJJJ-MM), kategorie, betrag, personen (Liste mit Namen),
@@ -8,8 +8,6 @@
 # und bezahlt_betraege (Dictionary: Name -> bereits bezahlter Betrag, für US8)
 
 import os
-
-from logic import rechnung_logic
 
 rechnungen_liste = []
 
