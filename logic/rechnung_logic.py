@@ -188,7 +188,7 @@ def bezahlstatus_bearbeiten():
 
     nr = input("Rechnungsnummer: ").strip()
 
-    gefundene_rechnung = rechnungen_data.rechnung_finden(nr)
+    gefundene_rechnung = rechnung_finden(nr)
 
     if gefundene_rechnung is None:
         print("Fehler: Rechnungsnummer nicht gefunden.")

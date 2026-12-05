@@ -1,5 +1,4 @@
 # US6: Rechnungsliste und Speichern/Laden in rechnungen.txt (Enes Varol)
-# US8: rechnung_finden() für Rechnung bearbeiten (Julian Erni)
 # Hier werden alle Rechnungen der WG gespeichert.
 # Jede Rechnung ist ein Dictionary mit:
 # nr, monat (JJJJ-MM), kategorie, betrag, personen (Liste mit Namen),
@@ -10,14 +9,6 @@
 import os
 
 rechnungen_liste = []
-
-
-def rechnung_finden(nr):
-    """NEU (US8): Gibt die Rechnung mit dieser Nr. zurück oder None."""
-    for rechnung in rechnungen_liste:
-        if rechnung["nr"].lower() == nr.strip().lower():
-            return rechnung
-    return None
 
 
 # Speichern und Laden der Rechnungen (Datei data/rechnungen.txt)
