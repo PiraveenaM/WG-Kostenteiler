@@ -57,6 +57,7 @@ def main():
 
 #Menü für Personen
 def menu_personen():
+    print(f"\n=== Menü Personen ===")
     print("Option 1: Person anlegen")
     print("Option 2: Person löschen")
     print("Option 3: Personenliste anzeigen")
@@ -85,6 +86,7 @@ def menu_personen():
 #Menü für Kategorien
 def menu_kategorien():
     while True:
+        print(f"\n=== Menü Kategorien ===")
         print("Option 1: Kategorie anlegen")
         print("Option 2: Kategorien anzeigen")
         print("Option 3: Kategorie umbenennen")
@@ -107,6 +109,7 @@ def menu_kategorien():
 #Menü für Auswertungen
 def menu_auswertungen():
     while True:
+        print(f"\n=== Menü Auswertungen ===")
         print("Option 1: Statistik nach Kategorie")
         print("Option 2: Überfällige Rechnungen anzeigen")
         print("Option 3: Monatsauszug speichern")
@@ -125,6 +128,7 @@ def menu_auswertungen():
 
 #Menü für Rechnungen
 def menu_rechnungen():
+    print(f"\n=== Menü Rechnungen ===")
     print("Option 1: Rechnung erfassen")
     print("Option 2: Alle Rechnungen anzeigen")
     print("Option 3: Rechnungen nach Monat filtern")
