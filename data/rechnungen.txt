@@ -1,0 +1,222 @@
+R-101
+2026-10
+Miete
+2400.0
+2026-10-31
+Anna Meier
+4
+Anna Meier
+bezahlt
+600.0
+Ben Huber
+bezahlt
+600.0
+Cem Aydin
+bezahlt
+600.0
+Dana Graf
+bezahlt
+600.0
+4
+Anna Meier
+600.0
+Ben Huber
+600.0
+Cem Aydin
+600.0
+Dana Graf
+600.0
+R-102
+2026-10
+Strom
+145.6
+2026-11-15
+Ben Huber
+4
+Anna Meier
+bezahlt
+36.4
+Ben Huber
+bezahlt
+36.4
+Cem Aydin
+bezahlt
+36.4
+Dana Graf
+bezahlt
+36.4
+4
+Ben Huber
+36.4
+Anna Meier
+36.4
+Cem Aydin
+36.4
+Dana Graf
+36.4
+R-111
+2026-11
+Miete
+2400.0
+2026-11-30
+Anna Meier
+4
+Anna Meier
+bezahlt
+600.0
+Ben Huber
+bezahlt
+600.0
+Cem Aydin
+offen
+600.0
+Dana Graf
+offen
+600.0
+2
+Anna Meier
+600.0
+Ben Huber
+600.0
+R-112
+2026-11
+Lebensmittel
+100.0
+2026-11-25
+Dana Graf
+3
+Anna Meier
+offen
+33.34
+Ben Huber
+bezahlt
+33.33
+Dana Graf
+bezahlt
+33.33
+2
+Dana Graf
+33.33
+Ben Huber
+33.33
+R-113
+2026-11
+Strom
+152.35
+2026-12-20
+Ben Huber
+4
+Anna Meier
+offen
+38.09
+Ben Huber
+bezahlt
+38.09
+Cem Aydin
+offen
+38.09
+Dana Graf
+offen
+38.08
+1
+Ben Huber
+38.09
+R-114
+2026-11
+Putzmittel
+36.0
+2026-12-10
+Anna Meier
+3
+Anna Meier
+bezahlt
+12.0
+Cem Aydin
+bezahlt
+12.0
+Dana Graf
+offen
+12.0
+2
+Anna Meier
+12.0
+Cem Aydin
+15.0
+R-121
+2026-12
+Miete
+2400.0
+2026-12-31
+Anna Meier
+4
+Anna Meier
+bezahlt
+600.0
+Ben Huber
+offen
+600.0
+Cem Aydin
+offen
+600.0
+Dana Graf
+offen
+600.0
+1
+Anna Meier
+600.0
+R-122
+2026-12
+Internet
+59.9
+2027-01-10
+Cem Aydin
+4
+Anna Meier
+offen
+14.98
+Ben Huber
+offen
+14.98
+Cem Aydin
+bezahlt
+14.97
+Dana Graf
+offen
+14.97
+1
+Cem Aydin
+14.97
+R-123
+2026-12
+Lebensmittel
+84.5
+2026-12-31
+Ben Huber
+2
+Ben Huber
+bezahlt
+42.25
+Cem Aydin
+offen
+42.25
+2
+Ben Huber
+42.25
+Cem Aydin
+30.0
+R-124
+2026-12
+Lebensmittel
+87.45
+2027-01-05
+Dana Graf
+2
+Anna Meier
+offen
+43.73
+Dana Graf
+bezahlt
+43.72
+1
+Dana Graf
+43.72
