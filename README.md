@@ -259,6 +259,44 @@ Beide gehören zur Python-Standardbibliothek, eine Installation ist nicht nötig
 
 ---
 
+## 📋 Projektmanagement
+
+### Ziele
+
+- Ein lauffähiges Terminal-Programm, das die Hauptstory erfüllt: Rechnungen erfassen, gerecht aufteilen und offene Beträge nachverfolgen.
+- Jede Person setzt drei User Stories selbst um und kann ihren Code erklären.
+- Nur Inhalte aus dem Kurs und die Python-Standardbibliothek verwenden.
+
+### Aufgabenteilung und Zusammenarbeit
+
+- Zwölf User Stories, **drei pro Person** (siehe Tabelle *User Stories und Umsetzung*). Jede Person arbeitet in mehreren Bereichen mit (Personen, Kategorien, Rechnungen, Auswertungen).
+- Gemeinsames **GitHub-Repository**. Vor jeder Arbeit `git pull`, danach kleine Commits mit der Nummer der User Story in der Nachricht (z. B. `US9 added exceptions`).
+- Absprachen im **Gruppenchat** und in **Calls**. Den Code der anderen haben wir gegenseitig getestet und Fehler in **Fehlerlisten** gesammelt.
+
+### Meilensteine
+
+| Datum | Meilenstein |
+|-------|-------------|
+| 11.10.2026 | User Stories und Akzeptanzkriterien abgegeben |
+| 17.10.2026 | GitHub-Repository erstellt |
+| 24.10.2026 | Grundstruktur: Ordner und ein Modul pro User Story |
+| 06.–15.11.2026 | Erste Versionen: Hauptmenü, Personen, Kategorien, Rechnungen, Aufteilung, Statistik |
+| 21.–28.11.2026 | Rechnungen speichern und laden, US8 und US12, Fehlerbehandlung mit Exceptions, README |
+| 30.11.2026 | Code nach PEP 8 überarbeitet |
+| 01.–03.12.2026 | Umbau in `data/`, `logic/` und `user_interface/` nach dem Feedback aus dem Coaching |
+| 04.–05.12.2026 | Letzte Fehler behoben, Demodaten für die Präsentation |
+
+### Herausforderungen und Lösungen
+
+| Herausforderung | Lösung |
+|-----------------|--------|
+| **Merge-Konflikte**, wenn mehrere Personen gleichzeitig an derselben Datei arbeiten (z. B. `main.py`) | Vor jeder Arbeit `git pull`, kleine Commits, Änderungen am Menü vorher absprechen |
+| **Abhängige User Stories**: US7 braucht die Rechnungen aus US6, US8 berechnet die Anteile aus US7 neu, US12 nutzt die Monatsprüfung aus US6 | Gemeinsame Datenstruktur für eine Rechnung (Dictionary) festgelegt, gemeinsame Funktionen wie `monat_gueltig()` wiederverwendet |
+| **Feedback aus den Coachings**: Daten und Logik waren vermischt, «Magic Values» wie `"vorname"` im Code | Code in `data/`, `logic/` und `user_interface/` aufgeteilt, Konstanten wie `WG_BEWOHNER_VORNAME` eingeführt |
+| **Fehler im Zusammenspiel** (z. B. Absturz beim Bearbeiten einer Rechnung, Personen nach dem Löschen nicht gespeichert) | Gegenseitig getestet, Fehlerlisten geführt und die Fehler vor der Abgabe behoben |
+
+---
+
 ## 👥 Team & Beiträge
 
 | Name | Beitrag |
