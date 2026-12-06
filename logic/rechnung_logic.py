@@ -277,13 +277,8 @@ def rechnung_existiert(nr):
 
 
 def rechnungsnummer_einlesen(eigene_nr=""):
-<<<<<<< HEAD
     """Fragt die Rechnungs-Nr. ab, bis sie gültig ist, und gibt sie zurück.
     US8: eigene_nr ist beim Bearbeiten die bisherige Nr. der Rechnung.
-=======
-    """Fragt die Rechnungs-Nr. so lange ab, bis sie nicht leer und noch nicht vergeben ist.
-    NEU (US8): eigene_nr ist beim Bearbeiten die bisherige Nr. der Rechnung.
->>>>>>> db1cf6d98756e04e81b7a537aaa2df90343c9f8d
     Diese darf wieder eingegeben werden, ohne dass "gibt es bereits" erscheint."""
     while True:
         nr = input("Rechnungs-Nr.: ").strip()
