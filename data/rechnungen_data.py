@@ -15,7 +15,7 @@ rechnungen_liste = []
 # Aufbau pro Rechnung, jede Angabe auf einer eigenen Zeile (wie in Notebook S08):
 #   nr, monat, kategorie, betrag, frist, bezahlt_von, Anzahl Personen,
 #   danach pro Person 3 Zeilen: Name, Bezahlstatus, Anteil,
-#   NEU (US8): danach Anzahl Zahlungen und pro Zahlung 2 Zeilen: Name, bezahlter Betrag
+#   US8: danach Anzahl Zahlungen und pro Zahlung 2 Zeilen: Name, bezahlter Betrag
 
 DATEI = os.path.join(os.path.dirname(__file__), "rechnungen.txt")
 
@@ -35,7 +35,7 @@ def rechnungen_speichern():
                 datei.write(person + "\n")
                 datei.write(rechnung["bezahlstatus"][person] + "\n")
                 datei.write(str(rechnung["anteile"][person]) + "\n")
-            # NEU (US8): bereits bezahlte Beträge
+            # US8: bereits bezahlte Beträge
             datei.write(str(len(rechnung["bezahlt_betraege"])) + "\n")
             for person in rechnung["bezahlt_betraege"]:
                 datei.write(person + "\n")
@@ -66,7 +66,7 @@ def rechnungen_laden():
                     bezahlstatus[person] = datei.readline().rstrip("\n")
                     anteile[person] = float(datei.readline())
 
-                # NEU (US8): bereits bezahlte Beträge wieder aufbauen
+                # US8: bereits bezahlte Beträge wieder aufbauen
                 bezahlt_betraege = {}
                 anzahl_zahlungen = int(datei.readline())
                 for i in range(anzahl_zahlungen):

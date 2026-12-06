@@ -6,7 +6,7 @@ Beispiel: 100.00 CHF auf 3 Personen -> 33.34 / 33.33 / 33.33
 Die Anteile stehen in der Rechnung unter "anteile" (Name -> CHF), die
 zahlende Person unter "bezahlt_von".
 
-NEU (für US8): Unter "bezahlt_betraege" wird gespeichert, wie viel
+US8: Unter "bezahlt_betraege" wird gespeichert, wie viel
 jede Person schon bezahlt hat (Name -> CHF). Daraus ergibt sich:
     offener Betrag = Anteil - bereits bezahlt
     > 0 -> offen,   < 0 -> Guthaben,   = 0 -> ausgeglichen
@@ -88,7 +88,7 @@ def zahler_waehlen():
 
 
 def offener_betrag(rechnung, person):
-    """NEU (US8): Anteil minus bereits bezahlter Betrag einer Person.
+    """US8: Anteil minus bereits bezahlter Betrag einer Person.
     Positiv = offen, negativ = Guthaben, 0 = ausgeglichen.
     Funktioniert auch für Personen, die gar keinen Anteil (mehr) haben."""
     anteil = rechnung["anteile"].get(person, 0)
@@ -97,7 +97,7 @@ def offener_betrag(rechnung, person):
 
 
 def alle_namen(rechnung):
-    """NEU (US8): Alle Personen mit Anteil ODER mit bereits bezahltem Betrag.
+    """US8: Alle Personen mit Anteil ODER mit bereits bezahltem Betrag.
     Wer aus einer Rechnung entfernt wurde, aber schon bezahlt hat, ist hier auch dabei."""
     namen = list(rechnung["anteile"])
     for person in rechnung["bezahlt_betraege"]:
@@ -107,7 +107,7 @@ def alle_namen(rechnung):
 
 
 def status_aktualisieren(rechnung):
-    """NEU (US8): Setzt den Bezahlstatus aller betroffenen Personen neu:
+    """US8: Setzt den Bezahlstatus aller betroffenen Personen neu:
     "offen", wenn noch etwas zu zahlen ist, sonst "bezahlt".
     Einträge mit 0 CHF bei bezahlt_betraege werden entfernt."""
     rechnung["bezahlstatus"] = {}
@@ -125,7 +125,7 @@ def status_aktualisieren(rechnung):
 def aufteilung_anzeigen(rechnung):
     """Zeigt die Aufteilung pro Person an (Kriterium 4).
 
-    NEU (US8): zusätzlich, ob der Anteil offen, bezahlt oder ein
+    US8: zusätzlich, ob der Anteil offen, bezahlt oder ein
     Guthaben ist.
     """
     print(f"\n--- Aufteilung Rechnung {rechnung['nr']} ---")
@@ -249,7 +249,7 @@ def bezahlstatus_bearbeiten():
 
     gefundene_rechnung["bezahlstatus"][person] = neuer_status
 
-    # NEU (US8): Bezahlten Betrag passend zum Status setzen
+    # US8: Bezahlten Betrag passend zum Status setzen
     if neuer_status == "bezahlt":
         gefundene_rechnung["bezahlt_betraege"][person] = gefundene_rechnung["anteile"][person]
     elif person in gefundene_rechnung["bezahlt_betraege"]:
@@ -277,7 +277,7 @@ def rechnung_existiert(nr):
 
 def rechnungsnummer_einlesen(eigene_nr=""):
     """Fragt die Rechnungs-Nr. ab, bis sie gültig ist, und gibt sie zurück.
-    NEU (US8): eigene_nr ist beim Bearbeiten die bisherige Nr. der Rechnung.
+    US8: eigene_nr ist beim Bearbeiten die bisherige Nr. der Rechnung.
     Diese darf wieder eingegeben werden, ohne dass "gibt es bereits" erscheint."""
     while True:
         nr = input("Rechnungs-Nr.: ").strip()
@@ -507,7 +507,7 @@ def rechnung_erfassen():
 # Am Schluss werden die Anteile neu berechnet und die Datei gespeichert.
 
 def rechnung_finden(nr):
-    """NEU (US8): Gibt die Rechnung mit dieser Nr. zurück oder None."""
+    """Gibt die Rechnung mit dieser Nr. zurück oder None."""
     for rechnung in rechnungen_data.rechnungen_liste:
         if rechnung["nr"].lower() == nr.strip().lower():
             return rechnung
