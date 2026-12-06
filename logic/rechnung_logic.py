@@ -268,7 +268,8 @@ def bezahlstatus_bearbeiten():
 # Prüft alle Eingaben und legt eine neue Rechnung an.
 
 def rechnung_existiert(nr):
-    """True, wenn es die Rechnungs-Nr. schon gibt - Gross-/Kleinschreibung egal."""
+    """Prüft, ob es eine Rechnungs-Nr. schon gibt (True/False).
+    Gross-/Kleinschreibung spielt keine Rolle, damit R001 und r001 nicht doppelt vorkommen."""
     for rechnung in rechnungen_data.rechnungen_liste:
         if rechnung["nr"].lower() == nr.lower():
             return True
@@ -276,7 +277,7 @@ def rechnung_existiert(nr):
 
 
 def rechnungsnummer_einlesen(eigene_nr=""):
-    """Fragt die Rechnungs-Nr. ab, bis sie gültig ist, und gibt sie zurück.
+    """Fragt die Rechnungs-Nr. so lange ab, bis sie nicht leer und noch nicht vergeben ist.
     NEU (US8): eigene_nr ist beim Bearbeiten die bisherige Nr. der Rechnung.
     Diese darf wieder eingegeben werden, ohne dass "gibt es bereits" erscheint."""
     while True:
@@ -291,7 +292,8 @@ def rechnungsnummer_einlesen(eigene_nr=""):
 
 
 def nur_ziffern(text):
-    """True, wenn text nicht leer ist und nur aus Ziffern 0–9 besteht."""
+    """Prüft, ob ein Text nur aus Ziffern 0–9 besteht und nicht leer ist.
+    Wird vor int() verwendet, damit das Programm bei Buchstaben nicht abstürzt."""
     if text == "":
         return False
     for zeichen in text:
@@ -301,7 +303,9 @@ def nur_ziffern(text):
 
 
 def monat_gueltig(text):
-    """True, wenn text ein Monat im Format JJJJ-MM ist, z. B. 2026-11."""
+    """Prüft, ob ein Text ein gültiger Monat im Format JJJJ-MM ist, z. B. 2026-11.
+    Kontrolliert Länge, Bindestrich, Ziffern und ob der Monat zwischen 1 und 12 liegt.
+    Wird auch beim Filtern nach Monat (US10) verwendet."""
     if len(text) != 7 or text[4] != "-":
         return False
 
@@ -314,7 +318,7 @@ def monat_gueltig(text):
 
 
 def monat_einlesen():
-    """Fragt den Monat ab, bis er im Format JJJJ-MM ist, und gibt ihn zurück."""
+    """Fragt den Monat so lange ab, bis er gültig ist (JJJJ-MM), und gibt ihn zurück."""
     while True:
         monat = input("Monat (JJJJ-MM): ").strip()
 
@@ -325,7 +329,9 @@ def monat_einlesen():
 
 
 def betrag_gueltig(text):
-    """True, wenn text eine positive Zahl ist: Rappen mit Punkt, max. 2 Dezimalstellen."""
+    """Prüft, ob ein Text ein gültiger Betrag ist, z. B. 120.50.
+    Erlaubt sind nur Ziffern und ein Punkt mit höchstens 2 Stellen danach (Rappen).
+    Der Betrag muss grösser als 0 sein."""
     if text == "":
         return False
 
@@ -349,7 +355,7 @@ def betrag_gueltig(text):
 
 
 def betrag_einlesen():
-    """Fragt den Betrag ab, bis er gültig ist, und gibt ihn als Zahl zurück."""
+    """Fragt den Betrag so lange ab, bis er gültig ist, und gibt ihn als Zahl (float) zurück."""
     while True:
         betrag = input("Betrag in CHF: ").strip()
 
@@ -361,8 +367,9 @@ def betrag_einlesen():
 
 
 def kategorie_waehlen():
-    """Zeigt alle Kategorien nummeriert an und lässt eine auswählen.
-    Gibt den Namen der Kategorie zurück oder None, wenn es keine gibt."""
+    """Zeigt alle Kategorien mit Nummer an und lässt eine auswählen.
+    Mit der Nummer muss man den Namen nicht abtippen, so gibt es keine Tippfehler.
+    Gibt den Namen der Kategorie zurück oder None, wenn es noch keine gibt."""
     if len(kategorien_data.kategorien_liste) == 0:
         print("Es gibt noch keine Kategorien. Bitte zuerst eine Kategorie anlegen.")
         return None
@@ -383,9 +390,10 @@ def kategorie_waehlen():
 
 
 def personen_waehlen():
-    """Zeigt alle WG-Bewohner:innen nummeriert an und lässt eine oder mehrere auswählen.
-    Gibt eine Liste mit den Namen zurück, z. B. ["Enes Varol", "Lara Meier"],
-    oder None, wenn es keine Personen gibt."""
+    """Zeigt alle WG-Bewohner:innen mit Nummer an und lässt eine oder mehrere auswählen.
+    Mit Enter ist die Auswahl fertig. Eine Person kann nicht doppelt gewählt werden.
+    Gibt eine Liste mit den ganzen Namen zurück, z. B. ["Anna Meier", "Ben Huber"],
+    oder None, wenn es noch keine Personen gibt."""
     if len(personen_data.wg_bewohner_liste) == 0:
         print("Es gibt noch keine WG-Bewohner:innen. Bitte zuerst Personen anlegen.")
         return None
@@ -418,7 +426,9 @@ def personen_waehlen():
 
 
 def frist_gueltig(text):
-    """True, wenn text ein Datum im Format JJJJ-MM-TT ist, z. B. 2026-11-30."""
+    """Prüft, ob ein Text ein gültiges Datum im Format JJJJ-MM-TT ist, z. B. 2026-11-30.
+    Kontrolliert Format, Monat, Anzahl Tage pro Monat und den 29. Februar
+    (nur in einem Schaltjahr erlaubt)."""
     if len(text) != 10 or text[4] != "-" or text[7] != "-":
         return False
 
@@ -444,7 +454,7 @@ def frist_gueltig(text):
 
 
 def frist_einlesen():
-    """Fragt die Frist ab, bis sie im Format JJJJ-MM-TT ist, und gibt sie zurück."""
+    """Fragt die Frist so lange ab, bis sie gültig ist (JJJJ-MM-TT), und gibt sie zurück."""
     while True:
         frist = input("Frist (JJJJ-MM-TT): ").strip()
 
@@ -455,7 +465,10 @@ def frist_einlesen():
 
 
 def rechnung_erfassen():
-    """Fragt alle Angaben einer Rechnung ab und speichert sie in rechnungen_liste."""
+    """Erfasst eine neue Rechnung.
+    Fragt nacheinander Nr., Monat, Kategorie, Betrag, Personen, Zahler und Frist ab.
+    Jede Eingabe wird geprüft, bevor es weitergeht. Danach wird die Rechnung in
+    rechnungen_liste gespeichert, aufgeteilt (US7) und in die Datei geschrieben."""
     print("\n--- Neue Rechnung erfassen ---")
 
     nr = rechnungsnummer_einlesen()

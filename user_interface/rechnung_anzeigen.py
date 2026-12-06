@@ -7,7 +7,8 @@ from logic import rechnung_logic
 
 
 def rechnung_ausgeben(rechnung):
-    """Gibt eine einzelne Rechnung mit allen Angaben aus."""
+    """Gibt eine einzelne Rechnung aus: Nr., Betrag, Kategorie, Monat
+    und bei jeder Person den Bezahlstatus."""
     print("------------------------------")
     print(f"Rechnungs-Nr.: {rechnung['nr']}")
     print(f"Betrag:        {rechnung['betrag']:.2f} CHF")
@@ -19,7 +20,9 @@ def rechnung_ausgeben(rechnung):
 
 
 def rechnungen_anzeigen(liste):
-    """Gibt alle Rechnungen einer Liste aus, oder einen Hinweis, wenn sie leer ist."""
+    """Gibt alle Rechnungen einer Liste aus und am Schluss die Anzahl.
+    Ist die Liste leer, kommt nur ein Hinweis. Wird von allen Anzeige- und
+    Filterfunktionen verwendet, damit die Ausgabe überall gleich aussieht."""
     if len(liste) == 0:
         print("Es sind keine Rechnungen vorhanden.")
         return
@@ -37,7 +40,9 @@ def alle_rechnungen_anzeigen():
 
 
 def nach_monat_filtern():
-    """Kriterium 2 + 3: Zeigt nur die Rechnungen eines Monats (JJJJ-MM) an."""
+    """Kriterium 2 + 3: Zeigt nur die Rechnungen eines Monats an.
+    Der Monat wird zuerst geprüft (gleiche Prüfung wie beim Erfassen in US6).
+    Passende Rechnungen kommen in eine neue Liste, die dann angezeigt wird."""
     monat = input("Monat (JJJJ-MM): ").strip()
 
     if not rechnung_logic.monat_gueltig(monat):
@@ -54,7 +59,8 @@ def nach_monat_filtern():
 
 
 def nach_person_filtern():
-    """Kriterium 2 + 3: Zeigt nur die Rechnungen an, bei denen eine Person betroffen ist."""
+    """Kriterium 2 + 3: Zeigt nur die Rechnungen an, bei denen eine Person betroffen ist.
+    Gross-/Kleinschreibung beim Namen spielt keine Rolle."""
     name = input("Vorname und Name (z. B. Enes Varol): ").strip()
 
     if name == "":
@@ -72,7 +78,9 @@ def nach_person_filtern():
 
 
 def nach_status_filtern():
-    """Kriterium 2 + 3: Zeigt Rechnungen an, bei denen jemand diesen Status hat."""
+    """Kriterium 2 + 3: Zeigt die Rechnungen an, bei denen mindestens eine Person
+    den gewählten Status hat ("offen" oder "bezahlt").
+    break sorgt dafür, dass eine Rechnung nur einmal in der Liste landet."""
     status = input("Status (offen oder bezahlt): ").strip().lower()
 
     if status != "offen" and status != "bezahlt":
