@@ -21,7 +21,9 @@ DATEI = os.path.join(os.path.dirname(__file__), "rechnungen.txt")
 
 
 def rechnungen_speichern():
-    """Schreibt alle Rechnungen in die Datei (alter Inhalt wird überschrieben)."""
+    """Schreibt alle Rechnungen in die Datei rechnungen.txt (alter Inhalt wird überschrieben).
+    Jede Angabe kommt auf eine eigene Zeile. So bleiben die Rechnungen
+    auch nach dem Beenden des Programms erhalten."""
     with open(DATEI, "w", encoding="utf-8") as datei:
         for rechnung in rechnungen_liste:
             datei.write(rechnung["nr"] + "\n")
@@ -43,7 +45,9 @@ def rechnungen_speichern():
 
 
 def rechnungen_laden():
-    """Liest alle Rechnungen aus der Datei in die Liste."""
+    """Liest beim Programmstart alle Rechnungen aus rechnungen.txt in rechnungen_liste.
+    Gibt es die Datei noch nicht, bleibt die Liste einfach leer.
+    Ist die Datei beschädigt, kommt eine Fehlermeldung und die Liste bleibt leer."""
     rechnungen_liste.clear()
     try:
         with open(DATEI, "r", encoding="utf-8") as datei:

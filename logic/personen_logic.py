@@ -147,7 +147,8 @@ def personen_anlegen():
 # US2: WG-Bewohner:innen anzeigen, löschen und bearbeiten (Enes Varol)
 
 def wg_bewohner_anzeigen():
-    """Kriterium 1: Zeigt alle WG-Bewohner:innen mit ID, Vorname und Name an."""
+    """Kriterium 1: Zeigt alle WG-Bewohner:innen mit ID, Vorname und Name an.
+    Ist die Liste leer, kommt nur ein Hinweis."""
     if len(wg_bewohner_liste) == 0:
         print("Es sind noch keine WG-Bewohner:innen erfasst.")
         return
@@ -158,8 +159,11 @@ def wg_bewohner_anzeigen():
 
 
 def person_finden(vorname, name):
-    """Sucht eine Person über Vorname und Name – Gross-/Kleinschreibung egal.
-    Gibt das Dictionary der Person zurück oder None, wenn es sie nicht gibt."""
+    """Sucht eine Person über Vorname und Name.
+    Geht alle Personen durch und vergleicht beide Namen. Dank strip() und lower()
+    spielen Leerzeichen und Gross-/Kleinschreibung keine Rolle.
+    Gibt die Person (Dictionary) zurück oder None, wenn es sie nicht gibt.
+    Wird von personen_löschen() und personen_bearbeiten() verwendet."""
     for bewohner in wg_bewohner_liste:
         gleicher_vorname = bewohner[WG_BEWOHNER_VORNAME].lower() == vorname.strip().lower()
         gleicher_name = bewohner[WG_BEWOHNER_NAME].lower() == name.strip().lower()
@@ -169,9 +173,10 @@ def person_finden(vorname, name):
 
 
 def hat_offene_anteile(bewohner):
-    """Kriterium 3: True, wenn die Person noch offene Anteile hat.
-    Offen heisst: Die Person ist bei einer Rechnung betroffen
-    und ihr Bezahlstatus ist noch "offen" (wird in US9 auf "bezahlt" gesetzt)."""
+    """Kriterium 3: Prüft, ob eine Person noch offene Anteile hat.
+    Geht alle Rechnungen durch: Ist die Person bei einer Rechnung dabei und ist
+    ihr Bezahlstatus noch "offen", wird True zurückgegeben, sonst False.
+    So kann niemand gelöscht werden, der noch etwas bezahlen muss."""
     ganzer_name = f"{bewohner[WG_BEWOHNER_VORNAME]} {bewohner[WG_BEWOHNER_NAME]}"
     for rechnung in rechnungen_data.rechnungen_liste:
         if ganzer_name in rechnung["personen"] and rechnung["bezahlstatus"][ganzer_name] == "offen":
@@ -181,6 +186,8 @@ def hat_offene_anteile(bewohner):
 
 def personen_löschen(vorname, name):
     """Kriterien 2–4: Löscht eine Person über Vorname und Name.
+    Vorher zwei Kontrollen: Gibt es die Person? Hat sie noch offene Anteile?
+    Nur wenn beides passt, wird sie aus der Liste entfernt und die Datei gespeichert.
     Gibt True zurück, wenn gelöscht wurde, sonst False."""
     bewohner = person_finden(vorname, name)
 
@@ -200,8 +207,10 @@ def personen_löschen(vorname, name):
 
 
 def name_in_rechnungen_ersetzen(alter_name, neuer_name):
-    """Ersetzt einen Namen in allen Rechnungen: in der Personenliste,
-    beim Bezahlstatus, bei den Anteilen und bei bezahlt_von."""
+    """Ersetzt einen alten Namen in allen Rechnungen durch den neuen Namen.
+    Nötig, weil in den Rechnungen der ganze Name ("Vorname Name") gespeichert ist.
+    Angepasst werden: Personenliste, Bezahlstatus, Anteile, bezahlte Beträge
+    und bezahlt_von."""
     for rechnung in rechnungen_data.rechnungen_liste:
 
         # Bereits bezahlte Beträge (aus US8) – gilt auch für entfernte Personen mit Guthaben
@@ -234,7 +243,9 @@ def name_in_rechnungen_ersetzen(alter_name, neuer_name):
 
 def personen_bearbeiten(vorname, name):
     """Ändert Vorname, Name, E-Mail und Telefon einer Person.
-    Enter lässt einen Wert unverändert. Gibt True zurück, wenn gespeichert wurde."""
+    Bei Enter bleibt der alte Wert. Der neue Name darf nicht schon bei einer
+    anderen Person vorkommen. Ändert sich der Name, wird er auch in allen
+    Rechnungen ersetzt. Gibt True zurück, wenn gespeichert wurde, sonst False."""
     bewohner = person_finden(vorname, name)
 
     if bewohner == None:
